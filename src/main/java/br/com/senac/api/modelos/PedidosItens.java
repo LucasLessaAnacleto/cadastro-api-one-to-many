@@ -18,6 +18,18 @@ public class PedidosItens {
     @JoinColumn(name = "pedido_id", nullable = false)
     private Pedidos pedido;
 
+
+    @ManyToOne(optional = false)
+    private Produto produto;
+
+    public Produto getProduto() {
+        return produto;
+    }
+
+    public void setProduto(Produto produto) {
+        this.produto = produto;
+    }
+
     public Long getId() {
         return id;
     }

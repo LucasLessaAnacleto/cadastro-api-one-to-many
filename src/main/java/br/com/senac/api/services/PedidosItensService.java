@@ -3,6 +3,7 @@ package br.com.senac.api.services;
 import br.com.senac.api.controllers.dtos.PedidosItensRequestDTO;
 import br.com.senac.api.modelos.Pedidos;
 import br.com.senac.api.modelos.PedidosItens;
+import br.com.senac.api.modelos.Produto;
 import br.com.senac.api.repositorios.PedidosItensRepositorio;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,8 +18,12 @@ public class PedidosItensService {
 
     private PedidosService pedidosService;
 
-    public PedidosItensService(PedidosService pedidosService) {
+    private ProdutoService produtoService;
+
+
+    public PedidosItensService(PedidosService pedidosService, ProdutoService produtoService) {
         this.pedidosService = pedidosService;
+        this.produtoService = produtoService;
     }
 
     public List<PedidosItens> listar(){
@@ -28,7 +33,11 @@ public class PedidosItensService {
     public PedidosItens criar(PedidosItensRequestDTO item){
         try {
             Pedidos pedidosResult = pedidosService.listarById(item.getPedidoId());
+            Produto produtoResult = produtoService.listarById(item.getProdutoId());
+
             PedidosItens itemPersist = this.pedidosItensRequestDtoParaPedidoItens(item);
+            itemPersist.setPedido(pedidosResult);
+            itemPersist.setProduto(produtoResult);
 
             return pedidosItensRepositorio.save(itemPersist);
 
@@ -36,6 +45,15 @@ public class PedidosItensService {
             throw new RuntimeException(e);
         }
     }
+
+    /*public Produto listerById(Long id) {
+        try{
+            return produtoService.listarById(id);
+        }catch (Exception e){
+            throw new RuntimeException(e.getMessage());
+        }
+
+    }*/
 
     private PedidosItens pedidosItensRequestDtoParaPedidoItens(PedidosItensRequestDTO entrada){
         PedidosItens saida = new PedidosItens();

@@ -41,7 +41,6 @@ public class PedidosService {
         if(!pedidosRepositorio.existsById(id)){
             throw new RuntimeException("Pedido não encontrado!");
         }
-
         Pedidos pedidoPersist = this.pedidoRequestDtoParaPedido(pedido);
         pedidoPersist.setId(id);
 
